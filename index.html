@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carta para Alisson</title>
+<style>
+  :root {
+    --main-bg: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    --card-radius: 28px;
+    --card-shadow: 0 12px 32px rgba(106,27,77,0.23);
+    --main-color: #6a1b4d;
+    --accent: #d81b60;
+    --accent-dark: #a31444;
+    --response-bg: #ffe3f1;
+  }
+  body {
+    background: var(--main-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--main-color);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .container-main {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+  .card {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    max-width: 410px;
+    width: 100%;
+    min-width: 320px;
+    padding: 38px 36px 28px 36px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 48px;
+    box-sizing: border-box;
+    transition: padding 0.2s;
+  }
+  h1 {
+    font-size: 2.3em;
+    margin: 0 0 0.3em 0;
+    font-weight: bold;
+    word-break: keep-all;
+    line-height: 1.05em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 span {
+    font-size: 1.2em;
+  }
+  .message {
+    font-size: 1.12em;
+    line-height: 1.52;
+    margin: 26px 0 0 0;
+    font-weight: 400;
+    white-space: pre-line;
+    word-break: normal;
+    min-height: 110px;
+    letter-spacing: 0.01em;
+  }
+  .btn-container {
+    margin-top: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    width: 100%;
+  }
+  button {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 15px 0;
+    width: 96%;
+    max-width: 310px;
+    font-size: 1.08em;
+    border-radius: 32px;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 0 auto;
+    transition: background-color 0.16s, box-shadow 0.17s;
+    box-shadow: 0 2px 14px rgba(216,27,96,0.09);
+    display: block;
+    word-break: break-word;
+    letter-spacing: 0.01em;
+  }
+  button:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 6px 20px rgba(216,27,96,0.13);
+  }
+  .response {
+    margin-top: 30px;
+    font-size: 1.16em;
+    font-weight: bold;
+    color: #b71c46;
+    min-height: 2.6em;
+    background: var(--response-bg);
+    border-radius: 15px;
+    padding: 14px 13px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    word-break: break-word;
+    display: none;
+  }
+  .response.show {
+    display: block;
+    animation: fadeInUp 0.7s;
+  }
+  @keyframes fadeInUp {
+    0% { opacity:0; transform: translateY(24px);}
+    100% { opacity:1; transform: translateY(0);}
+  }
+  .laughing-face {
+    pointer-events: none;
+    position: fixed;
+    font-size: 21px;
+    opacity: 0.85;
+    animation: laughingFall linear infinite;
+    user-select: none;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+  }
+  @keyframes laughingFall {
+    to {
+      transform: translateY(100vh) rotate(330deg);
+    }
+  }
+  @media (max-width: 500px) {
+    .card {
+      max-width: 96vw;
+      min-width: 0;
+      padding: 23px 6vw 18px 6vw;
+    }
+    h1 { font-size: 1.33em;}
+    .message { font-size: 1em; min-height: 54px;}
+    button { 
+      font-size: 1em; 
+      padding: 13px 0; 
+      max-width: 100%;
+    }
+    .response { font-size: 1em; padding: 10px 6px;}
+  }
+</style>
+</head>
+<body>
+<div class="container-main">
+  <div class="card">
+    <h1>Para Alisson <span>💖</span></h1>
+    <div class="message" id="message">
+      Hola, Alisson! 
+      <br>
+      Quiero que sepas que cada vez que hablamos, aunque sea de vez en cuando,<br>
+      me dejas una sonrisa tonta en la cara.<br>
+      Siempre es un gusto saber de ti, aunque sea solo por un mensaje inesperado.
+    </div>
+    <div class="btn-container" id="buttons">
+      <button onclick="respond()">¡Me alegra cuando apareces chiquito! 😊</button>
+      <button onclick="respond()">Eres lo mejor para mí bebesito 💖</button>
+    </div>
+    <div class="response" id="response"></div>
+  </div>
+</div>
+<script>
+  const responseDiv = document.getElementById('response');
+  function respond() {
+    responseDiv.textContent = "¡No te creas feita, caiste en mi plan malévolo! 😜";
+    responseDiv.classList.add('show');
+    launchLaughingFaces();
+  }
+  function launchLaughingFaces() {
+    for (let i = 0; i < 30; i++) {
+      const laughingFace = document.createElement('div');
+      laughingFace.classList.add('laughing-face');
+      laughingFace.style.left = Math.random() * 95 + 'vw';
+      laughingFace.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      laughingFace.style.fontSize = (Math.random() * 24 + 18) + 'px';
+      laughingFace.style.top = '-35px';
+      laughingFace.textContent = '😂';
+      document.body.appendChild(laughingFace);
+      setTimeout(() => { laughingFace.remove(); }, 5000);
+    }
+  }
+</script>
+</body>
+</html>
